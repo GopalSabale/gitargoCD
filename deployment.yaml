@@ -2,18 +2,18 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
-  namespace: default
+  namespace: demo
   labels:
-    app: nginx
+    env: prod
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
-      app: nginx
+      env: prod
   template:
     metadata:
       labels:
-        app: nginx
+        env: prod
     spec:
       containers:
       - name: nginx
